@@ -1,0 +1,31 @@
+{
+  "config_version": "1.0",
+  "groups": [
+    {
+      "id": "prod-web",
+      "display_name": "Production Web Cluster",
+      "endpoints": [
+        {
+          "name": "public-api",
+          "url": "https://api.example.invalid/health",
+          "expected_codes": [200],
+          "critical": true,
+          "probe_enabled": true
+        },
+        {
+          "name": "admin-portal",
+          "url": "https://admin.example.invalid/health",
+          "expected_codes": [200, 302],
+          "critical": false,
+          "probe_enabled": true
+        }
+      ],
+      "renewals": [
+        {
+          "asset": "primary-vps",
+          "expires_on": "2027-06-30"
+        }
+      ]
+    }
+  ]
+}

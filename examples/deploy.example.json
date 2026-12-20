@@ -1,0 +1,16 @@
+{
+  "config_version": "1.0",
+  "app_name": "app-api",
+  "unit": "app-api.service",
+  "app_dir": "/srv/app-api",
+  "release_dir": "/srv/app-api/release",
+  "data_dir": "/srv/app-api/data",
+  "backup_root": "/var/backups/app-api",
+  "proxy_file": "/etc/nginx/conf.d/app-api.conf",
+  "proxy_candidate": "/srv/app-api/candidate-nginx.conf",
+  "proxy_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidate_dir": "/srv/app-api/candidate",
+  "health_url": "https://api.example.invalid/health",
+  "expected_codes": [200],
+  "sqlite_dbs": ["app.db"]
+}

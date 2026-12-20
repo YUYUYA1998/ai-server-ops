@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "host_alias": "prod-web",
+  "required_services": [
+    "nginx.service",
+    "app-api.service"
+  ],
+  "allowed_services": [
+    "ssh.service",
+    "sshd.service",
+    "cron.service",
+    "systemd-journald.service",
+    "systemd-resolved.service",
+    "systemd-timesyncd.service"
+  ],
+  "ports": [
+    {
+      "proto": "tcp",
+      "port": 22,
+      "bind_scope": "public"
+    },
+    {
+      "proto": "tcp",
+      "port": 80,
+      "bind_scope": "public"
+    },
+    {
+      "proto": "tcp",
+      "port": 443,
+      "bind_scope": "public"
+    },
+    {
+      "proto": "tcp",
+      "port": 8080,
+      "bind_scope": "loopback"
+    }
+  ],
+  "config_hashes": {
+    "/etc/nginx/nginx.conf": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
